@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stokku: Aplikasi Kasir & Manajemen Stok Terbaik untuk Bisnismu</title>
+    <meta name="description" content="Kelola penjualan, inventori, dan laporan keuangan dengan mudah, cepat, dan akurat. Tingkatkan efisiensi bisnismu sekarang!">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #343a40;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #212529;
+        }
+        p {
+            font-family: 'Poppins', sans-serif;
+            color: #5a6268;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+        .btn-outline-secondary {
+            color: #6c757d;
+            border-color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .navbar .nav-link {
+            color: #343a40 !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        .navbar .nav-link:hover {
+            color: #007bff !important;
+        }
+        .navbar .btn {
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #e0f2f7 0%, #a8d8ea 100%);
+            padding-top: 8rem !important;
+            padding-bottom: 8rem !important;
+            position: relative;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://via.placeholder.com/1920x1080/007bff/ffffff?text=Background+Pattern') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section h1 {
+            color: #343a40;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .hero-section p {
+            color: #6c757d;
+        }
+        .hero-section img {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Feature Icons */
+        .feature-icon {
+            font-size: 3.5rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .feature-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Features Overview */
+        #features-overview .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 15px;
+        }
+        #features-overview .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Fitur Lengkap Baru (menggantikan yang lama) */
+        #fitur-lengkap {
+            background-color: #f8f9fa;
+        }
+        #fitur-lengkap .feature-section {
+            padding: 60px 0; /* Memberikan padding atas dan bawah */
+        }
+        #fitur-lengkap .feature-section h2 {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        #fitur-lengkap .feature-section p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        #fitur-lengkap .feature-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        #fitur-lengkap .feature-section ul li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        #fitur-lengkap .feature-section ul li i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        #fitur-lengkap .feature-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px; /* Sudut membulat */
+        }
+
+
+        /* Harga */
+        #harga {
+            background-color: #ffffff;
+        }
+        .pricing-card {
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .pricing-card .card-header {
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Kontak */
+        #kontak {
+            background-color: #f8f9fa;
+        }
+        #kontak .form-control {
+            border-radius: 10px;
+        }
+
+        /* Testimonials */
+        #testimonials .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 15px;
+        }
+        #testimonials .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        #testimonials .card-text {
+            color: #555;
+        }
+
+        /* CTA Bottom */
+        #cta-bottom {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            position: relative;
+        }
+        #cta-bottom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://via.placeholder.com/1920x600/ffffff/007bff?text=CTA+Background') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        #cta-bottom .container {
+            position: relative;
+            z-index: 1;
+        }
+        #cta-bottom .btn-light {
+            color: #007bff;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        #cta-bottom .btn-light:hover {
+            background-color: #e2e6ea;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #343a40 0%, #212529 100%);
+        }
+
+        /* Animations */
+        .animate__animated {
+            animation-duration: 1s;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#hero">
+                <img src="uploads/stokku-bg.png" alt="Stokku Logo" style="height: 40px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fitur-lengkap">Fitur</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#harga">Harga</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a href="login.php" class="btn btn-outline-secondary me-2">Login</a>
+                    <a href="daftar.php" class="btn btn-primary">Daftar Gratis</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section py-5 py-md-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0 animate__animated animate__fadeInLeft">
+                    <h1 class="display-4 fw-bold mb-3">Stokku: Aplikasi Kasir & Manajemen Stok Terbaik untuk Bisnismu</h1>
+                    <p class="lead mb-4">Kelola penjualan, inventori, dan laporan keuangan dengan mudah, cepat, dan akurat. Tingkatkan efisiensi bisnismu sekarang!</p>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                        <a href="daftar.php" class="btn btn-primary btn-lg px-4 me-md-2">Coba Gratis Sekarang</a>
+                        <a href="#fitur-lengkap" class="btn btn-outline-secondary btn-lg px-4">Lihat Fitur Lengkap</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center animate__animated animate__fadeInRight">
+                    <img src="uploads/stokku-dashboard.png" class="img-fluid rounded shadow-lg" alt="Screenshot Aplikasi Stokku" onerror="this.src='https://via.placeholder.com/600x400/007bff/ffffff?text=Stokku+Dashboard'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section id="features-overview" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 animate__animated animate__fadeInUp">Fitur Unggulan Stokku untuk Bisnismu</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-box-seam-fill feature-icon"></i>
+                            <h5 class="card-title fw-bold">Manajemen Stok Otomatis</h5>
+                            <p class="card-text">Lacak keluar masuk barang, notifikasi stok minimum, dan inventarisasi mudah. Stok selalu akurat!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-graph-up-arrow feature-icon"></i>
+                            <h5 class="card-title fw-bold">Laporan Penjualan Real-Time</h5>
+                            <p class="card-text">Pantau performa penjualan harian, mingguan, dan bulanan kapan saja, di mana saja.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                    <div class="card h-100 shadow-sm border-0 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-cash-coin feature-icon"></i>
+                            <h5 class="card-title fw-bold">Integrasi POS Komplet</h5>
+                            <p class="card-text">Terima pembayaran tunai & non-tunai, cetak struk, dan catat transaksi kasir dengan cepat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 animate__animated animate__fadeInUp" style="animation-delay: 0.8s;">
+                <a href="#fitur-lengkap" class="btn btn-outline-primary btn-lg">Pelajari Lebih Lanjut tentang Fitur</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Lengkap (yang baru, dengan gambar) -->
+    <section id="fitur-lengkap" class="py-5">
+        <div class="container">
+            
+            <!-- Fitur 1: Manajemen Inventori -->
+            <section class="feature-section mb-5 py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6 animate__animated animate__fadeInLeft">
+                        <h2>Manajemen Inventori & Stok Barang yang Mudah</h2>
+                        <p>Dengan Stokku, Anda dapat mengelola seluruh inventori barang secara real-time. Lacak stok masuk, keluar, transfer antar gudang, hingga penyesuaian stok. Dapatkan notifikasi otomatis saat stok menipis.</p>
+                        <ul>
+                            <li><i class='bx bx-check-circle text-success'></i> Pelacakan Stok Real-time</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Notifikasi Stok Minimum</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Import/Export Data Produk Massal</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Manajemen Multi-Gudang (opsional)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 text-center animate__animated animate__fadeInRight">
+                        <img src="uploads/stokku-inventori.png"
+                             alt="Antarmuka manajemen inventori Stokku dengan detail produk dan stok"
+                             class="img-fluid rounded shadow-sm" onerror="this.src='https://via.placeholder.com/600x400/007bff/ffffff?text=Inventori+Stokku'">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- Fitur 2: Laporan Penjualan -->
+            <section class="feature-section mb-5 py-4">
+                <div class="row align-items-center flex-row-reverse">
+                    <div class="col-md-6 animate__animated animate__fadeInRight">
+                        <h2>Laporan Penjualan Akurat untuk Analisis Bisnis</h2>
+                        <p>Akses berbagai laporan penjualan lengkap yang dapat disesuaikan. Pahami tren penjualan, produk terlaris, dan performa karyawan untuk pengambilan keputusan yang lebih baik.</p>
+                        <ul>
+                            <li><i class='bx bx-check-circle text-success'></i> Laporan Penjualan Harian, Mingguan, Bulanan</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Analisis Produk Terlaris</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Laporan Keuntungan & Rugi</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Filter Data Penjualan Fleksibel</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 text-center animate__animated animate__fadeInLeft">
+                        <img src="uploads/stokku-laporan.png"
+                             alt="Grafik dan tabel laporan penjualan di aplikasi Stokku"
+                             class="img-fluid rounded shadow-sm" onerror="this.src='https://via.placeholder.com/600x400/007bff/ffffff?text=Laporan+Stokku'">
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- Fitur 3: Transaksi POS Cepat -->
+            <section class="feature-section mb-5 py-4">
+                <div class="row align-items-center">
+                    <div class="col-md-6 animate__animated animate__fadeInLeft">
+                        <h2>Sistem POS Cepat, Modern, dan User-friendly</h2>
+                        <p>Percepat proses checkout pelanggan dengan antarmuka kasir yang intuitif. Mendukung pemindaian barcode, diskon, poin reward, dan berbagai metode pembayaran (tunai, kartu, e-wallet).</p>
+                        <ul>
+                            <li><i class='bx bx-check-circle text-success'></i> Scan Barcode Cepat</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Keranjang Belanja & Checkout Mudah</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Integrasi Pembayaran Digital</li>
+                            <li><i class='bx bx-check-circle text-success'></i> Cetak Struk Otomatis</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 text-center animate__animated animate__fadeInRight">
+                        <img src="uploads/stokku-pos.png"
+                             alt="Antarmuka sistem kasir POS di Stokku untuk transaksi cepat"
+                             class="img-fluid rounded shadow-sm" onerror="this.src='https://via.placeholder.com/600x400/007bff/ffffff?text=POS+Stokku'">
+                    </div>
+                </div>
+            </section>
+            <!-- Akhir dari Fitur Lengkap baru -->
+        </div>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 animate__animated animate__fadeInUp">Pilih Paket Stokku: Solusi Inventory & POS Bisnis Anda</h2>
+            <div class="row justify-content-center">
+                <!-- Paket Basic -->
+                <div class="col-md-4 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="card pricing-card h-100 shadow-sm border-0">
+                        <div class="card-header text-center bg-primary border-bottom py-3">
+                            <h4 class="mb-0 fw-bold text-dark">Basic</h4>
+                        </div>
+                        <div class="card-body text-center d-flex flex-column">
+                            <h3 class="card-title mt-3 mb-4 fw-bold">Rp 75.000<span class="fs-6 fw-normal text-muted">/bulan</span></h3>
+                            <p class="card-text text-muted mb-4">Ideal untuk UMKM dan Startup dengan kebutuhan dasar.</p>
+                            <ul class="list-unstyled text-start mx-auto flex-grow-1" style="max-width: 220px;">
+                                <li><i class='bx bx-check-circle text-success'></i> Manajemen Produk</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Stok Opname Sederhana</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Kategori & Supplier</li>
+                                <li><i class='bx bx-check-circle text-success'></i> POS & Cetak Struk</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Laporan Penjualan</li>
+                               <li><i class='bx bx-check-circle text-success'></i> 1 Akun Pengguna</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="daftar.php" class="btn btn-primary btn-lg w-75 mt-3">Pilih Paket</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket Pro (Paling Direkomendasikan) -->
+                <div class="col-md-4 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="card pricing-card h-100 shadow-lg border-primary border-3">
+                        <div class="card-header text-center bg-primary text-white py-3">
+                            <h4 class="mb-0 fw-bold">Pro <span class="badge bg-warning text-dark ms-2">Terpopuler</span></h4>
+                        </div>
+                        <div class="card-body text-center d-flex flex-column">
+                            <h3 class="card-title mt-3 mb-4 fw-bold">Rp 200.000<span class="fs-6 fw-normal text-muted">/bulan</span></h3>
+                            <p class="card-text text-muted mb-4">Sempurna untuk Bisnis Berkembang yang butuh efisiensi.</p>
+                            <ul class="list-unstyled text-start mx-auto flex-grow-1" style="max-width: 250px;">
+                                <li><i class='bx bx-check-circle text-success'></i> Semua Fitur Basic</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Scraping Produk Otomatis</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Inventory Lengkap</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Laporan Penjualan</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Manajemen User (Hingga 5 Akun)</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Export (Excel, PDF, Print)</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Prioritas Dukungan Chat</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="daftar.php" class="btn btn-primary btn-lg w-75 mt-3">Pilih Paket</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paket Premium -->
+                <div class="col-md-4 mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                    <div class="card pricing-card h-100 shadow-sm border-0">
+                        <div class="card-header text-center bg-primary border-bottom py-3">
+                            <h4 class="mb-0 fw-bold text-dark">Premium</h4>
+                        </div>
+                        <div class="card-body text-center d-flex flex-column">
+                            <h3 class="card-title mt-3 mb-4 fw-bold">Rp 500.000<span class="fs-6 fw-normal text-muted">/bulan</span></h3>
+                            <p class="card-text text-muted mb-4">Solusi Enterprise dengan kustomisasi penuh.</p>
+                            <ul class="list-unstyled text-start mx-auto flex-grow-1" style="max-width: 250px;">
+                               <li><i class='bx bx-check-circle text-success'></i> Semua Fitur Pro</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Kustomisasi Fitur Aplikasi</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Integrasi API Pihak Ketiga</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Akun Pengguna Tanpa Batas</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Dukungan & Pengembangan Prioritas</li>
+                                <li><i class='bx bx-check-circle text-success'></i> Dedicated Account Manager</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="daftar.php" class="btn btn-primary btn-lg w-75 mt-3">Pilih Paket</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- FAQ Section - Lebih Menarik -->
+<section class="faq-section py-5 mb-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 animate__animated animate__fadeInDown text-primary fw-bold">Pertanyaan Umum <span class="text-secondary">Seputar Stokku</span></h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion" id="faqAccordion">
+                    
+                    <div class="accordion-item animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <h3 class="accordion-header" id="headingFree">
+                            <button class="accordion-button fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFree" aria-expanded="true" aria-controls="collapseFree">
+                                <i class="bi bi-question-circle-fill me-3 text-info"></i> Apakah Paket Gratis benar-benar gratis selamanya?
+                            </button>
+                        </h3>
+                        <div id="collapseFree" class="accordion-collapse collapse show" aria-labelledby="headingFree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body border-start border-info border-3 ms-3 ps-4">
+                                Ya, Paket Gratis Stokku bisa Anda gunakan selamanya tanpa biaya. Namun, ada batasan fitur dan jumlah produk yang bisa dikelola. Ini cocok untuk Anda yang baru memulai atau ingin mencoba Stokku sebelum upgrade.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                        <h3 class="accordion-header" id="headingOne">
+                            <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                <i class="bi bi-patch-check-fill me-3 text-success"></i> Apakah ada uji coba gratis untuk paket berbayar?
+                            </button>
+                        </h3>
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body border-start border-success border-3 ms-3 ps-4">
+                                Tentu, Anda bisa memulai dengan Paket Gratis kami atau mendaftar untuk uji coba 14 hari Paket Pro secara penuh. Tidak perlu kartu kredit untuk memulai uji coba.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
+                        <h3 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                <i class="bi bi-credit-card-fill me-3 text-warning"></i> Bagaimana cara pembayaran paket bulanan?
+                            </button>
+                        </h3>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body border-start border-warning border-3 ms-3 ps-4">
+                                Kami menerima pembayaran melalui transfer bank (virtual account), kartu kredit/debit, dan dompet digital populer (OVO, GoPay, DANA). Pembayaran dilakukan di awal periode langganan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item animate__animated animate__fadeInUp" style="animation-delay: 0.7s;">
+                        <h3 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                <i class="bi bi-arrow-repeat me-3 text-danger"></i> Bisakah saya mengubah atau membatalkan paket kapan saja?
+                            </button>
+                        </h3>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body border-start border-danger border-3 ms-3 ps-4">
+                                Ya, Anda memiliki fleksibilitas penuh untuk upgrade, downgrade, atau membatalkan paket langganan Anda kapan saja melalui dashboard Stokku. Perubahan akan berlaku pada siklus billing berikutnya.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Kontak -->
+    <section id="kontak" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 animate__animated animate__fadeInUp">Hubungi Kami</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4 animate__animated animate__fadeInLeft">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nama" class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-control" id="nama" placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="Masukkan email Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label for="pesan" class="form-label">Pesan</label>
+                            <textarea class="form-control" id="pesan" rows="4" placeholder="Tulis pesan Anda di sini"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                    </form>
+                </div>
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <h5>Informasi Kontak</h5>
+                    <p><strong>Alamat:</strong> Jl. Contoh No. 123, Jakarta, Indonesia</p>
+                    <p><strong>Email:</strong> info@stokku.com</p>
+                    <p><strong>Telepon:</strong> +62 123 456 789</p>
+                    <p><strong>Jam Kerja:</strong> Senin - Jumat, 09:00 - 17:00 WIB</p>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d106.816666!3d-6.200000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f5d2e764b12d%3A0x87d4754c539e7768!2sMonas!5e0!3m2!1sen!2sid!4v1690000000000!5m2!1sen!2sid" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 animate__animated animate__fadeInUp">Apa Kata Pengguna Stokku?</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <div class="mb-3">
+                            <h5 class="mb-0">Budi Santoso</h5>
+                            <small class="text-muted">Pemilik Toko Furniture</small>
+                        </div>
+                        <p class="card-text fst-italic">"Stokku benar-benar bikin hidup saya mudah! Laporan keuangan jadi otomatis, gak pusing lagi hitung manual. Rekomendasi banget!"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <div class="mb-3">
+                            <h5 class="mb-0">Siti Rahmawati</h5>
+                            <small class="text-muted">Owner Cafe "Kopi Santai"</small>
+                        </div>
+                        <p class="card-text fst-italic">"Aplikasi bersih, user-friendly banget. Karyawan cepat belajar, stok barang selalu akurat. Mantap!"</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 animate__animated animate__fadeInRight" style="animation-delay: 0.6s;">
+                    <div class="card h-100 shadow-sm border-0 p-4">
+                        <div class="mb-3">
+                            <h5 class="mb-0">Agus Wijaya</h5>
+                            <small class="text-muted">Distributor Fashion</small>
+                        </div>
+                        <p class="card-text fst-italic">"Omset naik karena bisa pantau performa toko di mana aja. Laporan lengkap memudahkan saya ambil keputusan bisnis."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Bottom -->
+    <section id="cta-bottom" class="py-5 text-center text-white">
+        <div class="container">
+            <h2 class="fw-bold mb-3 animate__animated animate__fadeInUp">Mulai Kelola Bisnismu Lebih Efisien Hari Ini!</h2>
+            <p class="lead mb-4 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">Daftar gratis dan rasakan kemudahan manajemen penjualan serta stok dengan Stokku.</p>
+            <a href="daftar.php" class="btn btn-light btn-lg px-5 animate__animated animate__pulse">Coba Gratis Sekarang</a>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 Stokku. Aplikasi Kasir Terbaik. </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navbar links
+        document.querySelectorAll('.navbar .nav-link[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
