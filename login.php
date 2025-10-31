@@ -77,7 +77,7 @@ session_start();
         <div class="card-body">
           <!-- Logo -->
           <div class="app-brand justify-content-center mb-4" style="text-align:center;">
-            <a href="dhasboard.php" class="app-brand-link">
+            <a href="dhasboard" class="app-brand-link">
               <img src="logostok.png" alt="Logo Stokku" style="height:80px; display:block; margin:0 auto;">
               <span class="app-brand-text fw-bolder d-block mt-2" style="color:#f36154; font-size:1.5rem;">Stokku</span>
             </a>
@@ -97,7 +97,7 @@ session_start();
             <?php endif; ?>
           </div>
 
-          <form id="formAuthentication" class="mb-3" action="proses_login.php" method="POST">
+          <form id="formAuthentication" class="mb-3" action="proses_login" method="POST">
             <div class="mb-3">
               <label for="email" class="form-label">Username</label>
               <input type="text" class="form-control" id="email" name="username" placeholder="Enter your username" autofocus required />
@@ -105,7 +105,7 @@ session_start();
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">
                 <label class="form-label" for="password">Password</label>
-                <a href="auth-forgot-password-basic.php"><small>Forgot Password?</small></a>
+                <a href="auth-forgot-password-basic"><small>Forgot Password?</small></a>
               </div>
               <div class="input-group input-group-merge">
                 <input type="password" id="password" class="form-control" name="password" placeholder="Enter your password" aria-describedby="password" required />
@@ -124,7 +124,7 @@ session_start();
           </form>
           <p class="text-center">
             <span>New on our platform?</span>
-            <a href="auth-register-basic.php"><span>Create an account</span></a>
+            <a href="auth-register-basic"><span>Create an account</span></a>
           </p>
         </div>
       </div>

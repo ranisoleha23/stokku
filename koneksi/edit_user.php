@@ -22,7 +22,7 @@ if(isset($_POST['update'])){
         }
 
         if($stmt->execute()){
-            header("Location: ../user.php?msg=updated");
+            header("Location: ../user?msg=updated");
             exit;
         } else {
             echo "Gagal update user: ".$conn->error;
@@ -31,7 +31,7 @@ if(isset($_POST['update'])){
         echo "Data tidak lengkap!";
     }
 } else {
-    header("Location: ../user.php");
+    header("Location: ../user");
     exit;
 }
 ?>

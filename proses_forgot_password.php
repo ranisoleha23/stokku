@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($email_username)) {
         $_SESSION['error'] = "Email atau username wajib diisi!";
-        header("Location: auth-forgot-password-basic.php");
+        header("Location: auth-forgot-password-basic");
         exit;
     }
 
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($result->num_rows === 0) {
         $_SESSION['error'] = "User tidak ditemukan!";
-        header("Location: auth-forgot-password-basic.php");
+        header("Location: auth-forgot-password-basic");
         exit;
     }
 
@@ -36,16 +36,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($update->execute()) {
         // Simpan password sementara ke session (untuk demo)
         $_SESSION['success'] = "Password sementara berhasil dibuat: <b>$temp_pass</b>. Silakan login dan ubah password Anda!";
-        header("Location: auth-login-basic.php");
+        header("Location: auth-login-basic");
         exit;
     } else {
         $_SESSION['error'] = "Terjadi kesalahan, coba lagi!";
-        header("Location: auth-forgot-password-basic.php");
+        header("Location: auth-forgot-password-basic");
         exit;
     }
 
 } else {
-    header("Location: auth-forgot-password-basic.php");
+    header("Location: auth-forgot-password-basic");
     exit;
 }
 ?>

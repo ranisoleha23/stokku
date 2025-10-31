@@ -1,209 +1,250 @@
-<?php 
-// pages/daftar.php
+<?php
+// daftar.php
 
-// Ensure session is started IF it's not already
-// It's best to call session_start() once in your application's entry point,
-// but if this file can be accessed directly, this prevents errors.
+// Pastikan session sudah dimulai di awal. Ini adalah praktik terbaik.
+// session_start() harus dipanggil sebelum ada output HTML.
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-$base_url_app = 'http://localhost/stokku/'; 
 
-$nama = $email = ''; 
-$error_message = ''; 
+// =========================================================================
+// PENGATURAN BASE URL
+// Dapatkan base URL secara dinamis agar lebih fleksibel saat diunggah ke hosting
+// tanpa perlu mengubah manual setiap kali.
+// =========================================================================
 
+// Mendapatkan protokol (http atau https)
+$protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http");
+// Mendapatkan host (nama domain atau IP)
+$host = $_SERVER['HTTP_HOST'];
+
+// Mendapatkan path directory tempat skrip ini berada, relatif terhadap document root.
+// Jika daftar.php ada di /public_html/stokku/daftar.php,
+// $_SERVER['PHP_SELF'] akan menjadi /stokku/daftar.php
+// dirname($_SERVER['PHP_SELF']) akan menjadi /stokku
+$script_dir = dirname($_SERVER['PHP_SELF']);
+
+// Hapus trailing slash jika ada, kecuali jika itu root (/)
+if ($script_dir !== '/' && substr($script_dir, -1) == '/') {
+    $script_dir = rtrim($script_dir, '/');
+}
+
+// Gabungkan protokol, host, dan directory skrip untuk mendapatkan base URL aplikasi
+$base_url_app = $protocol . "://" . $host . $script_dir;
+
+// =========================================================================
+// PENGATURAN PATH ASSET
+// =========================================================================
+
+// Path ke folder assets relatif terhadap root aplikasi.
+// Asumsi folder 'assets' berada di root aplikasi Anda, sama level dengan daftar.php.
+$assets_path = "{$base_url_app}/assets/";
+
+// Path absolut untuk logo.
+// Asumsi 'logostok.png' berada di root folder aplikasi (misal: public_html/stokku/logostok.png)
+$logo_path = "{$base_url_app}/logostok.png";
+
+
+// =========================================================================
+// INISIALISASI VARIABEL
+// =========================================================================
+$nama = '';
+$email = '';
+$error_message = ''; // Untuk menampilkan pesan error validasi form
+
+// =========================================================================
+// LOGIKA FORM SUBMISSION
+// =========================================================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = htmlspecialchars($_POST['nama'] ?? '');
-    $email = htmlspecialchars($_POST['email'] ?? '');
-    $password = htmlspecialchars($_POST['password'] ?? '');
-    $konfirmasi_password = htmlspecialchars($_POST['konfirmasi_password'] ?? '');
+    // Sanitize input
+    $nama = htmlspecialchars(trim($_POST['nama'] ?? ''));
+    $email = htmlspecialchars(trim($_POST['email'] ?? ''));
+    $password = $_POST['password'] ?? ''; // Jangan htmlspecialchars pada password sebelum hash
+    $konfirmasi_password = $_POST['konfirmasi_password'] ?? '';
 
     $errors = [];
 
+    // Validasi input
     if (empty($nama)) {
         $errors[] = "Nama tidak boleh kosong.";
     }
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Format email tidak valid.";
     }
-    if (strlen($password) < 6) {
+    if (empty($password)) {
+        $errors[] = "Password tidak boleh kosong.";
+    } elseif (strlen($password) < 6) {
         $errors[] = "Password minimal 6 karakter.";
     }
     if ($password !== $konfirmasi_password) {
         $errors[] = "Konfirmasi password tidak cocok.";
     }
 
+    // Jika tidak ada error, lanjutkan dengan proses registrasi
     if (empty($errors)) {
-        $_SESSION['registration_status'] = 'success_demo';
-        header("Location: {$base_url_app}login.php");
-        exit(); 
-    }
-    
-    if (!empty($errors)) {
+        // Di sini Anda akan mengintegrasikan ke database di aplikasi nyata.
+        // Untuk demo ini, kita hanya akan set session dan redirect.
+        //
+        // Contoh:
+        // $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+        // Simpan $nama, $email, $hashed_password ke database
+        //
+        // Setelah registrasi sukses (dalam skenario nyata, ini akan melibatkan database),
+        // set pesan sukses dan redirect ke halaman login.
+        $_SESSION['registration_success'] = 'Pendaftaran berhasil! Silakan login.';
+        header("Location: {$base_url_app}/login");
+        exit();
+    } else {
+        // Jika ada error, gabungkan pesan error
         $error_message = implode("<br>", $errors);
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akun Stokku Gratis - Aplikasi Kasir & Manajemen Stok</title>
-    <meta name="description" content="Daftar akun gratis di Stokku untuk memulai manajemen penjualan dan stok yang lebih efisien bagi bisnis Anda.">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { 
-            background-color: #f8f9fa; 
-            display: flex; 
-            flex-direction: column; /* Allow content to stack */
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0;
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Improved font stack */
-            color: #333;
-        }
-        .register-card { 
-            background-color: #ffffff; 
-            padding: 30px; 
-            border-radius: 10px; /* Slightly more rounded corners */
-            box-shadow: 0 6px 20px rgba(0,0,0,0.1); /* Stronger, softer shadow */
-            width: 100%; 
-            max-width: 450px; /* Slightly narrower for a more focused look */
-            margin: 20px; 
-            animation: fadeIn 0.5s ease-out; /* Simple fade-in animation */
-        }
-        .register-card .logo {
-            display: block;
-            margin: 0 auto 20px auto;
-            max-width: 150px;
-        }
-        .register-card h2 {
-            font-size: 1.9rem; /* Slightly larger heading */
-            margin-bottom: 8px;
-            color: #343a40;
-            font-weight: 700; /* Bolder */
-        }
-        .register-card p.subtitle {
-            font-size: 1rem; /* Slightly larger subtitle */
-            color: #6c757d;
-            margin-bottom: 30px; /* More space below subtitle */
-        }
-        .form-label {
-            font-weight: 500; /* Slightly bolder labels */
-            color: #495057;
-        }
-        .form-control {
-            border-radius: 6px; /* Slightly rounded input fields */
-            padding: 10px 15px;
-            border: 1px solid #ced4da;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .form-control:focus {
-            border-color: #8a63d2; /* Purple border on focus */
-            box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25); /* Purple shadow on focus */
-        }
-        .btn-purple {
-            background-color: #6f42c1; 
-            border-color: #6f42c1;
-            padding: 12px 20px; /* Larger button */
-            font-size: 1.1rem;
-            border-radius: 7px; /* Rounded button */
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-        .btn-purple:hover {
-            background-color: #5a3699; 
-            border-color: #5a3699;
-            transform: translateY(-2px); /* Slight lift on hover */
-        }
-        .btn-purple:active {
-            transform: translateY(0);
-        }
+<!-- beautify ignore:start -->
+<html
+  lang="id"
+  class="light-style customizer-hide"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="<?php echo $assets_path; ?>"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
+    />
 
-        .alert-danger {
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
+    <title>Daftar Akun Stokku </title>
 
-        /* Footer styling */
-        .page-footer {
-            margin-top: 30px; /* Space between card and footer */
-            font-size: 0.85rem;
-            color: #777;
-            text-align: center;
-        }
+    <meta name="description" content="Daftar akun  di Stokku untuk memulai manajemen penjualan dan stok yang lebih efisien bagi bisnis Anda." />
 
-        /* Animation Keyframes */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    <!-- Favicon -->
+    <!-- Jika Anda punya favicon, tambahkan di sini -->
+    <!-- <link rel="icon" type="image/x-icon" href="<?php echo $assets_path; ?>img/favicon/favicon.ico" /> -->
 
-        /* Responsive adjustments */
-        @media (max-width: 576px) {
-            .register-card {
-                padding: 25px; 
-                margin: 15px;
-            }
-            .register-card h2 {
-                font-size: 1.7rem;
-            }
-            .register-card p.subtitle {
-                font-size: 0.95rem;
-            }
-            .page-footer {
-                margin-top: 20px;
-                padding-bottom: 10px; /* Ensure space from bottom edge */
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="register-card">
-        <div class="text-center mb-4">
-            <img src="<?php echo $base_url_app; ?>uploads/stokku.png" alt="Logo Stokku" class="logo mb-2">
-            <h2 class="mb-0">Daftar Akun</h2>
-            <p class="subtitle">Mulai kelola bisnismu lebih baik hari ini!</p>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons. Uncomment required icon fonts -->
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>vendor/fonts/boxicons.css" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <!-- Page CSS -->
+    <!-- Page -->
+    <link rel="stylesheet" href="<?php echo $assets_path; ?>vendor/css/pages/page-auth.css" />
+    <!-- Helpers -->
+    <script src="<?php echo $assets_path; ?>vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="<?php echo $assets_path; ?>js/config.js"></script>
+  </head>
+
+  <body>
+    <!-- Content -->
+
+    <div class="container-xxl">
+      <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+          <div class="card">
+            <div class="card-body">
+              <!-- Logo -->
+              <div class="app-brand justify-content-center mb-4" style="text-align:center;">
+                <a href="<?php echo $base_url_app; ?>/dashboard" class="app-brand-link">
+                  <img src="<?php echo $logo_path; ?>" alt="Logo Stokku" style="height:80px; display:block; margin:0 auto;">
+                  <span class="app-brand-text fw-bolder d-block mt-2" style="color:#f36154; font-size:1.5rem;">Stokku</span>
+                </a>
+              </div>
+              <!-- /Logo -->
+              <div style="text-align:center;">
+                <h4 class="mb-2">Daftar Akun Anda Sekarang</h4>
+                <p class="mb-4">Mulai kelola bisnismu lebih baik hari ini!</p>
+
+                <!-- Pesan Error Registrasi -->
+                <?php if (!empty($error_message)): ?>
+                    <div class="alert alert-danger text-center mb-3" role="alert"
+                        style="padding:0.5rem 0.75rem; font-size:0.85rem; border-radius:0.25rem;">
+                        <?php echo $error_message; ?>
+                    </div>
+                <?php endif; ?>
+              </div>
+
+              <form id="formAuthentication" class="mb-3" action="" method="POST">
+                <div class="mb-3">
+                  <label for="nama" class="form-label">Nama Lengkap</label>
+                  <input type="text" class="form-control" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" value="<?php echo htmlspecialchars($nama); ?>" autofocus required />
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="Masukkan alamat email Anda" value="<?php echo htmlspecialchars($email); ?>" required />
+                </div>
+                <div class="mb-3 form-password-toggle">
+                  <label class="form-label" for="password">Password</label>
+                  <div class="input-group input-group-merge">
+                    <input type="password" id="password" class="form-control" name="password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" required />
+                    <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                  </div>
+                </div>
+                <div class="mb-3 form-password-toggle">
+                  <label class="form-label" for="konfirmasi_password">Konfirmasi Password</label>
+                  <div class="input-group input-group-merge">
+                    <input type="password" id="konfirmasi_password" class="form-control" name="konfirmasi_password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="konfirmasi_password" required />
+                    <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                  </div>
+                </div>
+                <!-- Checkbox "Remember Me" tidak relevan untuk pendaftaran, jadi saya hapus -->
+                <div class="mb-3">
+                  <button class="btn btn-primary d-grid w-100" type="submit" name="register">Daftar</button>
+                </div>
+              </form>
+
+              <p class="text-center">
+                <span>Sudah punya akun?</span>
+                <a href="<?php echo $base_url_app; ?>/login"><span>Login di sini</span></a>
+              </p>
+            </div>
+          </div>
         </div>
-
-        <?php if (!empty($error_message)): ?>
-            <div class="alert alert-danger" role="alert">
-                <?php echo $error_message; ?>
-            </div>
-        <?php endif; ?>
-
-        <form action="<?php echo $base_url_app; ?>pages/daftar.php" method="POST">
-            <div class="mb-3">
-                <label for="nama" class="form-label">Nama Lengkap</label>
-                <input type="text" class="form-control" id="nama" name="nama" value="<?php echo htmlspecialchars($nama); ?>" required autofocus>
-            </div>
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
-            </div>
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" name="password" required>
-            </div>
-            <div class="mb-4">
-                <label for="konfirmasi_password" class="form-label">Konfirmasi Password</label>
-                <input type="password" class="form-control" id="konfirmasi_password" name="konfirmasi_password" required>
-            </div>
-            <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-primary btn-lg btn-purple">Daftar Sekarang</button>
-            </div>
-        </form>
-        <div class="text-center mt-4">
-            Sudah punya akun? <a href="<?php echo $base_url_app; ?>login.php" class="text-purple-link" style="color: #6f42c1; text-decoration: none;">Login di sini</a>
-        </div>
+      </div>
     </div>
+
+    <!-- / Content -->
+
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="<?php echo $assets_path; ?>vendor/libs/jquery/jquery.js"></script>
+    <script src="<?php echo $assets_path; ?>vendor/libs/popper/popper.js"></script>
+    <script src="<?php echo $assets_path; ?>vendor/js/bootstrap.js"></script>
+    <script src="<?php echo $assets_path; ?>vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+    <script src="<?php echo $assets_path; ?>vendor/js/menu.js"></script>
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+
+    <!-- Main JS -->
+    <script src="<?php echo $assets_path; ?>js/main.js"></script>
+
+    <!-- Page JS -->
+
+    <!-- Place this tag in your head or just before your close body tag. -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
     
-    <div class="page-footer">
-        &copy; 2025 Stokku. Aplikasi Kasir Terbaik.
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+  </body>
 </html>

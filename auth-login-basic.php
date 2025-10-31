@@ -33,7 +33,7 @@
 
           <!-- Logo -->
           <div class="app-brand justify-content-center mb-4" style="text-align:center;">
-            <a href="dhasboard.php" class="app-brand-link">
+            <a href="dhasboard" class="app-brand-link">
               <img src="logostok.png" alt="Logo Stokku" style="height:80px; display:block; margin:0 auto;">
               <span class="app-brand-text fw-bolder d-block mt-2" style="color:#f36154; font-size:1.5rem;">Stokku</span>
             </a>
@@ -43,7 +43,7 @@
           <h4 class="mb-2 text-center">Welcome back! 👋</h4>
           <p class="mb-4 text-center">Please Login to your account</p>
 
-          <form id="formAuthentication" class="mb-3" action="dhasboard.php" method="POST">
+          <form id="formAuthentication" class="mb-3" action="dhasboard" method="POST">
             <div class="mb-3">
               <label for="email" class="form-label">Email or Username</label>
               <input
@@ -60,7 +60,7 @@
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">
                 <label class="form-label" for="password">Password</label>
-                <a href="auth-forgot-password-basic.php">
+                <a href="auth-forgot-password-basic">
                   <small>Forgot Password?</small>
                 </a>
               </div>
@@ -90,7 +90,7 @@
 
           <p class="text-center">
             <span>New on our platform?</span>
-            <a href="auth-register-basic.php">
+            <a href="auth-register-basic">
               <span>Create an account</span>
             </a>
           </p>

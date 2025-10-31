@@ -1,0 +1,37 @@
+# ---------------------------------
+# CLEAN URL CONFIG UNTUK STOKKU APP
+# ---------------------------------
+
+# Aktifkan mod_rewrite
+RewriteEngine On
+
+# Base folder: DIUBAH untuk subfolder proyek Anda
+RewriteBase /stokku/
+
+# --- IZINKAN FILE DAN FOLDER ASLI ---
+# Ini mencegah rewrite untuk file dan direktori yang memang ada secara fisik
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# --- KECUALIKAN FOLDER ASSETS, UPLOADS, DLL. ---
+# Ubah path dari /stokku/ menjadi /
+RewriteCond %{REQUEST_URI} ^/stokku/(assets|uploads|js|libs|fonts|partials|database)/ [NC] # <-- PERHATIKAN PERUBAHAN DI SINI
+RewriteRule ^ - [L]
+
+# --- CLEAN URL (tanpa .php) ---
+# Contoh: /login akan mencari login.php
+RewriteRule ^([^/]+)/?$ $1.php [L,QSA]
+
+# Contoh: /user/edit_user akan mencari user/edit_user.php
+# (Jika Anda memiliki struktur seperti itu, sesuaikan dengan nama folder fisik jika ada)
+RewriteRule ^([^/]+)/([^/]+)/?$ $1/$2.php [L,QSA]
+
+# --- LINDUNGI FILE SENSITIF ---
+<FilesMatch "^(koneksi|auth)\.php$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+# --- NONAKTIFKAN DIRECTORY LISTING ---
+# Options -Indexes  <-- PASTIKAN INI DIKOMENTARI

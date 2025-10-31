@@ -11,7 +11,7 @@ if (isset($_POST['tambah'])) {
     $stmt->bind_param("ssss", $username, $password, $role, $status); // gunakan ssss, bukan ssii
 
     if ($stmt->execute()) {
-        header("Location: ../user.php?msg=success");
+        header("Location: ../user?msg=success");
     } else {
         echo "Error: " . $stmt->error;
     }

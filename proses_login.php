@@ -1,13 +1,13 @@
 <?php
 session_start();
-require_once 'koneksi/koneksi.php'; // sesuaikan path dengan struktur project
+require_once 'koneksi/koneksi.php'; // sesuaikan path sesuai struktur project
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = trim($_POST['password'] ?? '');
 
     if ($username === '' || $password === '') {
-        echo "<script>alert('Username dan Password wajib diisi!'); window.location='login.php';</script>";
+        echo "<script>alert('Username dan Password wajib diisi!'); window.location='login';</script>";
         exit;
     }
 
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($user && password_verify($password, $user['user_pass'])) {
         // Simpan session
-        $_SESSION['login_status'] = true;            // penting untuk checkout.php
+        $_SESSION['login_status'] = true;
         $_SESSION['user_id']      = $user['user_id'];
         $_SESSION['username']     = $user['user_username'];
         $_SESSION['user_role']    = $user['user_role'];
@@ -32,24 +32,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Redirect berdasarkan role
         switch ($user['user_role']) {
             case 'admin':
-                header('Location: dhasboard.php');
+                header('Location: dhasboard');
                 break;
             case 'kasir':
-                header('Location: pos.php');
+                header('Location: pos');
                 break;
             case 'owner':
-                header('Location: dhasboard.php');
+                header('Location: dhasboard');
                 break;
             default:
-                echo "<script>alert('Role tidak dikenal!'); window.location='login.php';</script>";
+                echo "<script>alert('Role tidak dikenal!'); window.location='login';</script>";
         }
         exit;
     } else {
-        echo "<script>alert('Username atau password salah!'); window.location='login.php';</script>";
+        echo "<script>alert('Username atau password salah!'); window.location='login';</script>";
         exit;
     }
 } else {
-    header('Location: login.php');
+    header('Location: login');
     exit;
 }
 ?>

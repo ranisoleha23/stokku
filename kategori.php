@@ -9,7 +9,7 @@ check_access(['admin']);
 if (isset($_GET['hapus'])) {
   $id = intval($_GET['hapus']);
   $conn->query("DELETE FROM kategori WHERE kategori_id=$id");
-  header("Location: kategori.php");
+  header("Location: kategori");
   exit;
 }
 
@@ -20,7 +20,7 @@ if (isset($_POST['update'])) {
   $status = intval($_POST['status']);
 
   $conn->query("UPDATE kategori SET kategori_name='$name', kategori_status=$status WHERE kategori_id=$id");
-  header("Location: kategori.php?msg=updated");
+  header("Location: kategori?msg=updated");
   exit;
 }
 
@@ -90,7 +90,7 @@ $result = $conn->query("SELECT * FROM kategori ORDER BY kategori_id DESC");
                                   data-bs-target="#modalEdit<?= $row['kategori_id']; ?>">
                                   <i class="bx bx-edit-alt me-1"></i> Edit
                                 </a>
-                                <a class="dropdown-item" href="kategori.php?hapus=<?= $row['kategori_id']; ?>" onclick="return confirm('Yakin hapus kategori ini?');">
+                                <a class="dropdown-item" href="kategori?hapus=<?= $row['kategori_id']; ?>" onclick="return confirm('Yakin hapus kategori ini?');">
                                   <i class="bx bx-trash me-1"></i> Delete
                                 </a>
                               </div>
@@ -123,7 +123,7 @@ $result = $conn->query("SELECT * FROM kategori ORDER BY kategori_id DESC");
                                 </div>
                                 <div class="modal-footer">
                                   <button type="submit" name="update" class="btn btn-primary btn-sm">Update</button>
-                                  <a href="kategori.php" class="btn btn-secondary btn-sm">Batal</a>
+                                  <a href="kategori" class="btn btn-secondary btn-sm">Batal</a>
                                 </div>
                               </div>
                             </form>
@@ -151,7 +151,7 @@ $result = $conn->query("SELECT * FROM kategori ORDER BY kategori_id DESC");
   <!-- Modal Tambah -->
   <div class="modal fade" id="modalTambah" tabindex="-1">
     <div class="modal-dialog">
-      <form method="POST" action="simpan_kategori.php">
+      <form method="POST" action="simpan_kategori">
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title">Tambah Kategori</h5>

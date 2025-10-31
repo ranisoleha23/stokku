@@ -15,7 +15,7 @@ if (isset($_POST['tambah'])) {
     $stmt = $conn->prepare("INSERT INTO users (user_username, user_pass, user_role, user_status) VALUES (?, ?, ?, ?)");
     $stmt->bind_param("ssss", $username, $password, $role, $status);
     $stmt->execute();
-    header("Location: user.php");
+    header("Location: user");
     exit;
 }
 
@@ -36,7 +36,7 @@ if (isset($_POST['update'])) {
         $stmt->bind_param("sssi", $username, $role, $status, $id);
     }
     $stmt->execute();
-    header("Location: user.php");
+    header("Location: user");
     exit;
 }
 
@@ -44,7 +44,7 @@ if (isset($_POST['update'])) {
 if (isset($_GET['hapus'])) {
     $id = intval($_GET['hapus']);
     $conn->query("DELETE FROM users WHERE user_id=$id");
-    header("Location: user.php");
+    header("Location: user");
     exit;
 }
 
@@ -116,7 +116,7 @@ $result = $conn->query("SELECT * FROM users ORDER BY created_at DESC");
                           <a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalEdit<?= $row['user_id']; ?>">
                             <i class="bx bx-edit-alt me-1"></i> Edit
                           </a>
-                          <a class="dropdown-item" href="user.php?hapus=<?= $row['user_id']; ?>" onclick="return confirm('Yakin hapus user ini?');">
+                          <a class="dropdown-item" href="user?hapus=<?= $row['user_id']; ?>" onclick="return confirm('Yakin hapus user ini?');">
                             <i class="bx bx-trash me-1"></i> Delete
                           </a>
                         </div>

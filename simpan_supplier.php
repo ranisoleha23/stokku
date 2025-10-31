@@ -17,7 +17,7 @@ if (isset($_POST['tambah'])) {
     
     if ($stmt->execute()) {
         // Redirect ke halaman supplier
-        header("Location: supplier.php");
+        header("Location: supplier");
         exit;
     } else {
         echo "Gagal menyimpan supplier: " . $conn->error;
@@ -27,6 +27,6 @@ if (isset($_POST['tambah'])) {
     $conn->close();
 } else {
     // Jika langsung akses file tanpa POST
-    header("Location: supplier.php");
+    header("Location: supplier");
     exit;
 }

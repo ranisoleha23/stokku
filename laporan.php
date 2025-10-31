@@ -176,36 +176,28 @@ function format_rupiah($angka){
   <!-- DataTables CSS (UPDATE KE VERSI TERBARU) -->
   <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
   <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css">
-  <!-- <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css"> Ini tidak lagi dibutuhkan jika responsive: false -->
+  <!-- PENTING: Tambahkan CSS Responsive DataTables -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+  <!-- PENTING: CSS untuk tombol Column Visibility -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
 
 
   <script src="assets/vendor/js/helpers.js"></script>
   <script src="assets/js/config.js"></script>
   <style>
+    /* Default table styles */
     .table th, .table td { 
         vertical-align: middle; 
+        padding: 0.75rem; /* Padding default Bootstrap */
+        font-size: 0.875rem; /* Ukuran font standar */
     }
-    .text-danger { 
-        color: #dc3545 !important; 
-    }
-    .text-success { 
-        color: #198754; 
-    }
-    .text-primary { 
-        color: #0d6efd; 
-    }
-    .text-warning-dark { 
-        color: #ffc107; 
-    }
-    .bg-light-success { 
-        background-color: #e6ffed !important; 
-    }
-    .bg-light-danger { 
-        background-color: #ffe6e6 !important; 
-    }
-    .bg-light-primary { 
-        background-color: #e0f2ff !important; 
-    }
+    .text-danger { color: #dc3545 !important; }
+    .text-success { color: #198754; }
+    .text-primary { color: #0d6efd; }
+    .text-warning-dark { color: #ffc107; }
+    .bg-light-success { background-color: #e6ffed !important; }
+    .bg-light-danger { background-color: #ffe6e6 !important; }
+    .bg-light-primary { background-color: #e0f2ff !important; }
 
     /* Custom styles to match the image */
     .card-summary {
@@ -225,18 +217,19 @@ function format_rupiah($angka){
         font-size: 1.5rem;
     }
 
+    /* DataTables button styling for desktop (tidak banyak berubah) */
     .dt-buttons .btn {
         margin-right: 5px;
-        margin-bottom: 5px; /* Tambahkan sedikit margin-bottom agar tidak terlalu rapat */
+        margin-bottom: 5px; 
     }
 
-    /* Perbaikan untuk DataTables dom */
+    /* Perbaikan untuk DataTables DOM di desktop (jika diperlukan, tapi ini default bootstrap 5) */
     .dataTables_wrapper .dt-buttons {
-        float: left;
-        margin-bottom: 10px; /* Jarak antara tombol dan filter */
+        float: left; /* Biarkan float left di desktop */
+        margin-bottom: 10px;
     }
     .dataTables_wrapper .dataTables_filter {
-        float: right;
+        float: right; /* Biarkan float right di desktop */
         margin-bottom: 10px;
     }
     .dataTables_wrapper .dataTables_length {
@@ -252,14 +245,13 @@ function format_rupiah($angka){
         float: right;
         margin-top: 10px;
     }
-    .dataTables_wrapper .row:nth-child(1) { /* Baris pertama DataTables (tempat tombol dan filter) */
+    .dataTables_wrapper .row:nth-child(1) { 
         display: flex;
-        flex-wrap: wrap; /* Pastikan responsive */
+        flex-wrap: wrap; 
         justify-content: space-between;
         align-items: center;
         width: 100%;
     }
-    /* Mengatasi potensi konflik dengan style Bootstrap default untuk .row di DataTables */
     .dataTables_wrapper .dataTables_filter label {
         display: flex;
         align-items: center;
@@ -267,22 +259,16 @@ function format_rupiah($angka){
     }
     .dataTables_wrapper .dataTables_filter input {
         margin-left: 0.5rem;
-        width: auto; /* Agar tidak terlalu lebar */
+        width: auto; 
     }
 
     /* ================================
        Tambahan: Tabel kerugian lebih rapat
        ================================ */
    #kerugian_table th,
-#kerugian_table td {
-    padding: 4px 8px !important; /* padding lebih kecil */
-}
-
-
-    /* Kurangi jarak antar kolom */
-    #kerugian_table {
-        border-collapse: collapse; /* Hilangkan jarak antar cell */
-    }
+   #kerugian_table td {
+       padding: 4px 8px !important; /* padding lebih kecil */
+   }
 
     /* Opsional: hilangkan space atas-bawah card */
     #tab-kerugian .card {
@@ -290,32 +276,128 @@ function format_rupiah($angka){
     }
 
     /* =========================================
-       CSS Kustom untuk Memaksa Horizontal Scroll
-       dan mencegah pemecahan baris
+       CSS KHUSUS UNTUK MOBILE (dibawah 768px)
        ========================================= */
-    .table-responsive {
-        overflow-x: auto; /* Pastikan ini ada */
-        -webkit-overflow-scrolling: touch; /* Untuk iOS Safari */
+    @media (max-width: 767.98px) {
+        body {
+            font-size: 0.9rem; /* Ukuran font dasar sedikit kecil untuk mobile */
+        }
+        .container-xxl {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .card-summary {
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .card-summary p {
+            font-size: 0.75rem;
+        }
+        .card-summary h4 {
+            font-size: 1.25rem;
+        }
+        .table th, .table td {
+            font-size: 0.8rem; /* Lebih kecil untuk sel tabel agar lebih kompak */
+            padding: 0.3rem 0.5rem; /* Padding lebih kecil */
+            white-space: normal; /* Biarkan teks pecah baris di mobile */
+        }
+        .btn {
+            padding: 0.375rem 0.75rem; 
+            font-size: 0.875rem;
+        }
+        .btn-sm { 
+            padding: 0.2rem 0.4rem;
+            font-size: 0.75rem;
+        }
+        .nav-link { 
+            font-size: 0.85rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        /* DataTables DOM elements to stack and center on mobile */
+        .dataTables_wrapper .dt-buttons,
+        .dataTables_wrapper .dataTables_filter,
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_info,
+        .dataTables_wrapper .dataTables_paginate {
+            float: none !important; /* Hilangkan float agar stack */
+            text-align: center !important; /* Pusatkan */
+            margin: 0.5rem 0; /* Margin vertikal */
+            clear: both; /* Clear float */
+        }
+        .dataTables_wrapper .dataTables_filter label,
+        .dataTables_wrapper .dataTables_length label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .dataTables_wrapper .dataTables_filter input,
+        .dataTables_wrapper .dataTables_length select {
+            width: auto;
+            max-width: 150px;
+            margin: 0.25rem 0.5rem;
+        }
+        .dataTables_wrapper .row:nth-child(1) {
+            display: block; /* Biarkan stack */
+        }
+        .dataTables_wrapper .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        .dataTables_wrapper .col-sm-12 {
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .dt-buttons {
+            display: flex; /* Aktifkan flex untuk tombol di mobile */
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .dt-buttons .btn {
+            white-space: nowrap; /* Teks tombol tidak pecah */
+        }
+
+        /* Override DataTables Responsive detail button styling */
+        table.dataTable.dtr-inline.collapsed > tbody > tr[role="row"] > td:first-child:before,
+        table.dataTable.dtr-inline.collapsed > tbody > tr[role="row"] > th:first-child:before {
+            background-color: #0d6efd !important; /* Warna biru untuk tombol expand */
+            border-radius: 50%;
+            color: white;
+            height: 18px;
+            width: 18px;
+            line-height: 16px;
+            font-size: 14px;
+            text-align: center;
+            top: 10px; /* Sesuaikan posisi vertikal */
+            left: 8px; /* Sesuaikan posisi horizontal */
+            border: none;
+        }
+        table.dataTable.dtr-inline.collapsed > tbody > tr.parent > td:first-child:before,
+        table.dataTable.dtr-inline.collapsed > tbody > tr.parent > th:first-child:before {
+            background-color: #dc3545 !important; /* Warna merah saat expanded */
+        }
     }
 
-    /* Pastikan semua sel dalam tabel tidak pecah baris */
+    /* Hapus CSS yang memaksa horizontal scroll dan nowrap di desktop */
+    .table-responsive {
+        overflow-x: auto; /* Tetap ada untuk jaga-jaga, tapi DataTables Responsive lebih diutamakan */
+        -webkit-overflow-scrolling: touch;
+    }
     .table-responsive table th,
     .table-responsive table td {
-        white-space: nowrap; /* Penting: mencegah teks pecah baris */
+        /* white-space: nowrap; */ /* Hapus ini agar DataTables Responsive bisa bekerja */
     }
-
-    /* Opsional: Atur lebar minimum untuk tabel jika diperlukan
-       untuk memastikan ia melebihi lebar kontainer dan memicu scroll */
     .table-responsive #penjualan_table,
     .table-responsive #barang_masuk_table,
     .table-responsive #barang_keluar_table,
     .table-responsive #kerugian_table {
-        min-width: 900px; /* Sesuaikan angka ini (misal: 900px, 1200px) 
-                             tergantung seberapa lebar konten Anda secara rata-rata */
-        /* width: max-content; */ /* Alternatif, coba ini jika min-width tidak cukup */
+        /* min-width: 900px; */ /* Hapus ini agar tabel tidak dipaksa lebar */
     }
+    
 
 </style>
+
 
 </head>
 <body>
@@ -409,7 +491,7 @@ function format_rupiah($angka){
                 <!-- Detail Penjualan -->
                 <div class="card mb-5">
                     <h5 class="card-header">Detail Penjualan</h5>
-                    <div class="table-responsive text-nowrap p-3"> <!-- Hapus class 'table-wrapper' kustom -->
+                    <div class="table-responsive p-3"> 
                         <table class="table table-hover mb-0" id="penjualan_table">
                             <thead class="table-light">
                                 <tr>
@@ -435,7 +517,7 @@ function format_rupiah($angka){
                                         <td><?= htmlspecialchars($item['barang_nama']) ?></td>
                                         <td class="text-end"><?= format_rupiah($item['total']) ?></td>
                                         <td class="text-center align-middle">
-                                            <a href="struk.php?invoice=<?= urlencode($item['jual_invoice']) ?>" class="text-primary" title="Detail Struk">
+                                            <a href="struk?invoice=<?= urlencode($item['jual_invoice']) ?>" class="text-primary" title="Detail Struk">
                                                 <i class='bx bx-receipt fs-5'></i>
                                             </a>
                                         </td>
@@ -450,7 +532,7 @@ function format_rupiah($angka){
                 <div class="row g-3 mb-5">
                         <div class="card h-100">
                             <h5 class="card-header">Detail Barang Masuk</h5>
-                            <div class="table-responsive text-nowrap p-3"> <!-- Hapus class 'table-wrapper' kustom -->
+                            <div class="table-responsive p-3"> 
                                 <table class="table table-hover mb-0" id="barang_masuk_table">
                                     <thead class="table-light">
                                         <tr>
@@ -484,7 +566,7 @@ function format_rupiah($angka){
                      <div class="row g-3 mb-5">
                         <div class="card h-100">
                             <h5 class="card-header">Detail Barang Keluar</h5>
-                            <div class="table-responsive text-nowrap p-3"> <!-- Hapus class 'table-wrapper' kustom -->
+                            <div class="table-responsive p-3"> 
                                 <table class="table table-hover mb-0" id="barang_keluar_table">
                                     <thead class="table-light">
                                         <tr>
@@ -529,7 +611,7 @@ function format_rupiah($angka){
 
                 <div class="card">
                     <h5 class="card-header">Detail Kerugian</h5>
-                    <div class="table-responsive text-nowrap p-3"> <!-- Hapus class 'table-wrapper' kustom -->
+                    <div class="table-responsive p-3"> 
                         <table class="table table-hover" id="kerugian_table">
                             <thead class="table-light">
                                 <tr>
@@ -559,8 +641,6 @@ function format_rupiah($angka){
                                     <?php endforeach; ?>
                                 <?php endif; ?>
                             </tbody>
-                            <?php if(!empty($laporan_kerugian)): ?>
-                            <?php endif; ?>
                         </table>
                     </div>
                 </div>
@@ -588,6 +668,7 @@ function format_rupiah($angka){
 <!-- DataTables JS (UPDATE KE VERSI TERBARU) -->
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
 <!-- DataTables Buttons (UPDATE KE VERSI TERBARU) -->
 <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>

@@ -21,16 +21,16 @@ if(isset($_POST['login'])){
         switch($users[$username]['role']){
             case 'admin':
             case 'owner':
-                header("Location: dashboard.php");
+                header("Location: dashboard");
                 break;
             case 'kasir':
-                header("Location: pos.php");
+                header("Location: pos");
                 break;
         }
         exit;
     } else {
         $_SESSION['login_error'] = "Username atau password salah!";
-        header("Location: login.php");
+        header("Location: login");
         exit;
     }
 }
@@ -38,14 +38,14 @@ if(isset($_POST['login'])){
 // Logout
 if(isset($_GET['logout'])){
     session_destroy();
-    header("Location: login.php");
+    header("Location: login");
     exit;
 }
 
 // Fungsi cek akses halaman
 function check_access($allowed_roles = []){
     if(!isset($_SESSION['user_role'])){
-        header("Location: login.php");
+        header("Location: login");
         exit;
     }
     if(!in_array($_SESSION['user_role'], $allowed_roles)){

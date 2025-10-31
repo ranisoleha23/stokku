@@ -18,7 +18,7 @@ if (isset($_POST['update'])) {
         $stmt->bind_param("sssii", $nama, $telepon, $alamat, $status, $id);
 
         if ($stmt->execute()) {
-            header("Location: supplier.php?msg=updated");
+            header("Location: supplier?msg=updated");
             exit;
         } else {
             echo "Gagal update: " . $conn->error;
@@ -27,7 +27,7 @@ if (isset($_POST['update'])) {
         echo "Data tidak valid!";
     }
 } else {
-    header("Location: supplier.php");
+    header("Location: supplier");
     exit;
 }
 ?>

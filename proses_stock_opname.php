@@ -10,13 +10,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validasi input
     if (!$barang_id || $stok_fisik === null || !is_numeric($stok_fisik) || $stok_fisik < 0) {
         $_SESSION['error'] = "Data tidak valid.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 
     if (!$user_id) {
         $_SESSION['error'] = "Anda harus login untuk melakukan stock opname.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $result = $stmt->get_result();
     if ($result->num_rows === 0) {
         $_SESSION['error'] = "Barang tidak ditemukan.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
     $barang = $result->fetch_assoc();
@@ -70,15 +70,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $_SESSION['success'] = "Stock Opname berhasil disimpan.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     } else {
         $_SESSION['error'] = "Gagal menyimpan Stock Opname.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 } else {
-    header("Location: inventory.php");
+    header("Location: inventory");
     exit;
 }
 ?>

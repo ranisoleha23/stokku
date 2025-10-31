@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param("sii", $name, $status, $id);
 
         if ($stmt->execute()) {
-            header("Location: kategori.php?msg=updated");
+            header("Location: kategori?msg=updated");
             exit;
         } else {
             echo "Gagal update kategori: " . $conn->error;
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo "Data tidak valid!";
     }
 } else {
-    header("Location: kategori.php");
+    header("Location: kategori");
     exit;
 }
 ?>

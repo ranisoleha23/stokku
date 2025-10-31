@@ -15,11 +15,11 @@ if (isset($_POST['tambah'])) {
     $stmt->bind_param("si", $name, $status); // s=string, i=integer
     $stmt->execute();
     $stmt->close();
-    header("Location: kategori.php?msg=added");
+    header("Location: kategori?msg=added");
     exit;
 } else {
     // Jika akses langsung ke simpan_kategori.php tanpa POST data tambah
-    header("Location: kategori.php");
+    header("Location: kategori");
     exit;
 }
 ?>

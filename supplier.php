@@ -14,7 +14,7 @@ if (isset($_POST['tambah'])) {
     $status = $_POST['status']; // 1 = Aktif, 0 = Nonaktif
 
     $conn->query("INSERT INTO supplier (supplier_nama, supplier_telepon, supplier_alamat, supplier_status) VALUES ('$nama', '$telepon', '$alamat', '$status')");
-    header("Location: supplier.php");
+    header("Location: supplier");
     exit;
 }
 
@@ -22,7 +22,7 @@ if (isset($_POST['tambah'])) {
 if (isset($_GET['hapus'])) {
     $id = $_GET['hapus'];
     $conn->query("DELETE FROM supplier WHERE supplier_id=$id");
-    header("Location: supplier.php");
+    header("Location: supplier");
     exit;
 }
 
@@ -116,7 +116,7 @@ $result = $conn->query("SELECT * FROM supplier ORDER BY supplier_id DESC");
                             data-status="<?= $row['supplier_status']; ?>">
                             <i class="bx bx-edit-alt me-1"></i> Edit
                           </a>
-                          <a class="dropdown-item" href="supplier.php?hapus=<?= $row['supplier_id']; ?>" onclick="return confirm('Yakin hapus supplier ini?');">
+                          <a class="dropdown-item" href="supplier?hapus=<?= $row['supplier_id']; ?>" onclick="return confirm('Yakin hapus supplier ini?');">
                             <i class="bx bx-trash me-1"></i> Delete
                           </a>
                         </div>
@@ -157,7 +157,7 @@ $result = $conn->query("SELECT * FROM supplier ORDER BY supplier_id DESC");
                           </div>
                           <div class="modal-footer">
                             <button type="submit" name="update" class="btn btn-primary btn-sm">Update</button>
-                            <a href="supplier.php" class="btn btn-secondary btn-sm">Batal</a>
+                            <a href="supplier" class="btn btn-secondary btn-sm">Batal</a>
                           </div>
                         </div>
                       </form>
@@ -178,7 +178,7 @@ $result = $conn->query("SELECT * FROM supplier ORDER BY supplier_id DESC");
 <!-- Modal Tambah Supplier -->
 <div class="modal fade" id="modalTambah" tabindex="-1">
   <div class="modal-dialog">
-    <form method="POST" action="supplier.php">
+    <form method="POST" action="supplier">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Tambah Supplier</h5>

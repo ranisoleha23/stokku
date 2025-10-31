@@ -27,6 +27,14 @@ if ($result) {
     }
 }
 $products_json = json_encode($products_from_db);
+
+// Mendapatkan informasi user yang sedang login (kasir)
+// Asumsi $user_data tersedia dari file auth.php setelah login
+$kasir_nama = isset($_SESSION['user_data']['nama']) ? $_SESSION['user_data']['nama'] : 'Kasir';
+
+// Contoh data toko (bisa diambil dari database atau konfigurasi)
+$nama_toko = "FURNITURE STORE";
+$alamat_toko = "Jl.Pramuka, Kabupaten Sukoharjo";
 ?>
 <!DOCTYPE html>
 <html lang="id" class="light-style layout-menu-fixed">
@@ -106,7 +114,7 @@ $products_json = json_encode($products_from_db);
       .sidebar-header .sidebar-logo { height: 30px; }
       .sidebar-menu-title { font-size: 12px; color: var(--light-text); text-transform: uppercase; font-weight: 500; margin: 20px 0 10px 10px; }
       .sidebar-nav { list-style: none; padding: 0; margin: 0; }
-      .main-menu-wrapper { flex-grow: 1; } 
+      .main-menu-wrapper { flex-grow: 1; }
       .sidebar-nav li a { display: flex; align-items: center; padding: 12px 15px; color: var(--light-text); text-decoration: none; border-radius: 8px; margin-bottom: 5px; font-weight: 500; transition: all 0.2s ease; }
       .sidebar-nav li a i { margin-right: 15px; width: 20px; text-align: center; font-size: 16px; }
       .sidebar-nav li a.active, .sidebar-nav li a:hover { background-color: var(--primary-blue); color: var(--white); }
@@ -165,9 +173,9 @@ $products_json = json_encode($products_from_db);
     .receipt-container {
         width: 380px; /* Lebar struk standar */
         font-family: 'Consolas', 'Courier New', monospace; /* Font monospasi untuk kesan struk */
-        font-size: 13px; /* Ukuran font lebih kecil */
+        font-size: 12px; /* Ukuran font lebih kecil */
         color: #000;
-        line-height: 1.4;
+        line-height: 1.3;
         padding: 20px;
         box-sizing: border-box;
     }
@@ -177,34 +185,44 @@ $products_json = json_encode($products_from_db);
     }
     .receipt-header h1 {
         margin: 0;
-        font-size: 20px;
+        font-size: 24px; /* Lebih besar untuk nama toko */
         text-transform: uppercase;
+        font-weight: bold;
     }
     .receipt-info p {
         margin: 2px 0;
     }
     .receipt-separator {
         border-top: 1px dashed #000;
-        margin: 15px 0;
+        margin: 10px 0;
     }
-    .receipt-item-row, .receipt-summary-row {
+    .receipt-item-row {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 5px;
+        margin-bottom: 3px;
     }
     .receipt-item-row .item-name {
         flex-grow: 1;
         text-align: left;
-        padding-right: 10px;
+        padding-right: 5px;
+        word-break: break-word; /* Memastikan nama panjang tidak keluar batas */
     }
-    .receipt-item-row .item-qty-price {
-        white-space: nowrap;
+    .receipt-item-row .item-qty {
+        width: 30px; /* Lebar tetap untuk qty */
+        text-align: center;
+    }
+    .receipt-item-row .item-price-unit {
+        width: 70px; /* Lebar tetap untuk harga satuan */
         text-align: right;
-        width: 80px; /* Lebar tetap untuk harga satuan */
     }
     .receipt-item-row .item-total {
-        width: 80px; /* Lebar tetap untuk total item */
+        width: 70px; /* Lebar tetap untuk total item */
         text-align: right;
+    }
+    .receipt-summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
     }
     .receipt-summary-row span:last-child {
         font-weight: bold;
@@ -245,23 +263,186 @@ $products_json = json_encode($products_from_db);
         border: none;
     }
   </style>
+  <style>
+/* ========================== */
+/* --- RESPONSIVE FIXES --- */
+/* ========================== */
+
+/* Untuk layar di bawah 992px (tablet & HP besar) */
+@media (max-width: 992px) {
+  .pos-container {
+    grid-template-columns: 1fr; /* dari 2 kolom jadi 1 kolom */
+    height: auto;
+  }
+
+  .product-list-section {
+    order: 1;
+  }
+
+  .cart-section {
+    order: 2;
+    margin-top: 20px;
+    border-radius: 12px;
+  }
+
+  .cart-summary {
+    margin-bottom: 20px;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    z-index: 9999;
+    width: 230px;
+    transition: all 0.3s ease;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 15px;
+  }
+
+  .navbar-toggler {
+    display: block;
+    cursor: pointer;
+  }
+
+  .navbar-toggler i {
+    font-size: 22px;
+  }
+
+  .page-header h2 {
+    font-size: 20px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .pos-product-card img {
+    height: 100px;
+  }
+
+  .cart-item img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Untuk layar di bawah 768px (HP kecil) */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .page-header h2 {
+    font-size: 18px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+
+  .pos-product-card h6 {
+    font-size: 12px;
+  }
+
+  .pos-product-card img {
+    height: 90px;
+  }
+
+  .cart-section {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .cart-summary {
+    font-size: 14px;
+  }
+
+  .cart-total {
+    font-size: 18px;
+  }
+
+  .modal-content {
+    width: 95% !important;
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  /* Tombol checkout agar lebih besar di HP */
+  #checkout-button, #cancel-button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* Untuk layar di bawah 480px (HP kecil banget) */
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+
+  .cart-section h4 {
+    font-size: 18px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    margin-bottom: 5px;
+  }
+
+  .qty-btn {
+    font-size: 18px;
+  }
+
+  .receipt-container {
+    width: 100% !important;
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .receipt-header h1 {
+    font-size: 18px;
+  }
+
+  .buttons-container {
+    flex-direction: column;
+  }
+}
+</style>
+
   <style media="print">
       body * { visibility: hidden; }
       .modal-receipt-content, .modal-receipt-content * { visibility: visible; }
-      .modal-receipt-content { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; box-shadow: none; }
-      .buttons-container { display: none !important; }
-      .receipt-container { width: 100% !important; padding: 0 !important; }
+      .modal-receipt-content { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; box-shadow: none; background-color: #fff; }
+      .modal-receipt-content .buttons-container { display: none !important; }
+      .receipt-container { width: 100% !important; padding: 0 !important; margin: 0 auto; }
   </style>
 </head>
 <body>
     <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
-      <?php include "partials/sidebar.php";?> 
+      <?php include "partials/sidebar.php";?>
       <div class="layout-page">
         <?php include "partials/navbar.php";?>
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y">
-        
+
             <header class="page-header">
                 <h2>Point of Sale</h2>
             </header>
@@ -318,6 +499,12 @@ $products_json = json_encode($products_from_db);
         document.addEventListener('DOMContentLoaded', () => {
             const products = <?php echo $products_json; ?>;
             let cart = []; let grandTotal = 0;
+
+            // Variabel PHP untuk info toko dan kasir
+            const namaToko = "<?php echo $nama_toko; ?>";
+            const alamatToko = "<?php echo $alamat_toko; ?>";
+            const namaKasir = "<?php echo $kasir_nama; ?>";
+
 
             const productGrid = document.getElementById('product-grid');
             const cartItemsContainer = document.getElementById('cart-items');
@@ -385,7 +572,7 @@ $products_json = json_encode($products_from_db);
             const decreaseQuantity = (productId) => {
                 const cartItemIndex = cart.findIndex(item => item.id === productId);
                 if (cartItemIndex > -1) {
-                    if (cart[cartItemIndex].quantity > 1) { cart[cartItemIndex].quantity--; } 
+                    if (cart[cartItemIndex].quantity > 1) { cart[cartItemIndex].quantity--; }
                     else { cart.splice(cartItemIndex, 1); }
                 }
                 renderCart();
@@ -426,8 +613,9 @@ $products_json = json_encode($products_from_db);
 
                     itemsHtml += `
                         <div class="receipt-item-row">
-                            <span class="item-name">${itemQty} ${item.nama}</span>
-                            <span class="item-qty-price">${formatRupiah(itemPrice)}</span>
+                            <span class="item-name">${item.nama}</span>
+                            <span class="item-qty">${itemQty}</span>
+                            <span class="item-price-unit">${formatRupiah(itemPrice)}</span>
                             <span class="item-total">${formatRupiah(itemTotal)}</span>
                         </div>
                     `;
@@ -446,38 +634,36 @@ $products_json = json_encode($products_from_db);
                 return `
                     <div class="receipt-container">
                         <div class="receipt-header">
-                            <h1 style="font-size: 22px; margin-bottom: 5px;">${data.nama_toko || 'NAMA TOKO ANDA'}</h1>
-                            <p>${data.alamat_toko || 'Alamat Toko, Kota'}</p>
+                            <h1>${namaToko}</h1>
+                            <p>${alamatToko}</p>
+                            <p>Telp: 0812-3456-7890</p>
                         </div>
                         <div class="receipt-separator"></div>
                         <div class="receipt-info">
-                            <div class="receipt-item-row">
-                                <span>Tanggal:</span>
-                                <span>${date}</span>
+                            <div class="receipt-item-row" style="margin-bottom: 0;">
+                                <span style="flex-basis: 50%;">Tanggal: ${date}</span>
+                                <span style="flex-basis: 50%; text-align: right;">Waktu: ${time}</span>
                             </div>
                             <div class="receipt-item-row">
-                                <span>Waktu:</span>
-                                <span>${time}</span>
-                            </div>
-                            <div class="receipt-item-row">
-                                <span>Kasir:</span>
-                                <span>${data.kasir || 'Kasir'}</span>
+                                <span style="flex-basis: 50%;">Kasir: ${namaKasir}</span>
+                                <span style="flex-basis: 50%; text-align: right;">No. Transaksi: ${data.invoice_id || 'TRX-XXXX'}</span>
                             </div>
                         </div>
                         <div class="receipt-separator"></div>
                         <div class="items-list">
                             <div class="receipt-item-row" style="font-weight: bold;">
                                 <span class="item-name">Deskripsi</span>
-                                <span class="item-qty-price">Harga</span>
-                                <span class="item-total">Jumlah</span>
+                                <span class="item-qty">Qty</span>
+                                <span class="item-price-unit">Harga</span>
+                                <span class="item-total">Total</span>
                             </div>
-                            <div class="receipt-separator" style="margin: 10px 0;"></div>
+                            <div class="receipt-separator" style="margin: 5px 0;"></div>
                             ${itemsHtml}
                         </div>
                         <div class="receipt-separator"></div>
                         <div class="receipt-summary">
                             <div class="receipt-summary-row">
-                                <span>Subtotal</span>
+                                <span>Total Belanja</span>
                                 <span>${formatRupiah(receiptSubtotal)}</span>
                             </div>
                             <div class="receipt-summary-row">
@@ -489,10 +675,10 @@ $products_json = json_encode($products_from_db);
                                 <span>${formatRupiah(receiptKembali)}</span>
                             </div>
                         </div>
-                        <div class="receipt-separator" style="border-top: 1px solid #000; margin: 20px 0;"></div>
+                        <div class="receipt-separator" style="border-top: 1px solid #000; margin: 15px 0;"></div>
                         <div class="receipt-footer">
-                            <p class="receipt-thank-you">Terima Kasih Telah Berbelanja!</p>
-                            <p class="receipt-note">Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan.</p>
+                            <p class="receipt-thank-you">TERIMA KASIH ATAS KUNJUNGAN ANDA</p>
+                            <p class="receipt-note">BARANG YANG SUDAH DIBELI TIDAK DAPAT DITUKAR / DIKEMBALIKAN</p>
                         </div>
                         <div class="buttons-container">
                             <button id="modal-print-btn" class="btn">Cetak Struk</button>
@@ -508,23 +694,35 @@ $products_json = json_encode($products_from_db);
                     receiptModal.classList.remove('visible');
                     // Menggunakan location.reload() setelah menutup modal struk untuk reset POS
                     // Memberi sedikit delay untuk animasi penutupan modal (opsional)
-                    setTimeout(() => { window.location.reload(); }, 200); 
+                    setTimeout(() => { window.location.reload(); }, 200);
                 }
-                if (e.target.id === 'modal-print-btn') { window.print(); }
+                if (e.target.id === 'modal-print-btn') {
+                    const printContents = document.getElementById('receipt-modal-content').innerHTML;
+                    const originalContents = document.body.innerHTML;
+
+                    document.body.innerHTML = printContents;
+                    window.print();
+                    document.body.innerHTML = originalContents;
+                    // Reload the page to restore the POS state and reattach event listeners
+                    window.location.reload(); // Tambahkan ini agar semua event listener kembali berfungsi
+                }
             });
 
             checkoutButton.addEventListener('click', () => {
                 if (cart.length === 0) return;
                 paymentTotal.textContent = "Total Belanja: " + formatRupiah(grandTotal);
                 // Mengisi payment input dengan grandTotal secara otomatis
-                paymentInput.value = grandTotal; 
-                // Set kembali ke 0 saat modal dibuka
-                paymentChange.textContent = "Rp 0";
+                paymentInput.value = grandTotal;
+                // Set kembali ke 0 saat modal dibuka atau sesuai hitungan jika diisi otomatis
+                const initialChange = (parseFloat(paymentInput.value) || 0) - grandTotal;
+                paymentChange.textContent = formatRupiah(initialChange > 0 ? initialChange : 0);
                 // Pastikan tombol Bayar Sekarang tidak disabled jika jumlah pas
-                processPaymentBtn.disabled = false;
+                processPaymentBtn.disabled = initialChange < 0; // Disable jika masih kurang
                 paymentModal.classList.add('visible');
                 paymentInput.focus(); // Fokuskan input pembayaran
             });
+
+
 
             paymentInput.addEventListener('input', () => {
                 const amountPaid = parseFloat(paymentInput.value) || 0; // Pastikan ini angka
@@ -552,7 +750,7 @@ $products_json = json_encode($products_from_db);
                 processPaymentBtn.disabled = true;
                 processPaymentBtn.innerHTML = 'Memproses...';
                 
-                fetch('pos_checkout.php', { 
+                fetch('pos_checkout', { 
                     method: 'POST', headers: { 'Content-Type': 'application/json' }, 
                     body: JSON.stringify({ cart: cart, payment: paymentAmount }) 
                 })

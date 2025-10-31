@@ -12,13 +12,13 @@ if (isset($_GET['hapus'])) {
   // hapus gambar juga
   $q = $conn->query("SELECT barang_gambar FROM barang WHERE barang_id=$id");
   if ($q && $r = $q->fetch_assoc()) {
-    if (!empty($r['barang_gambar']) && file_exists("../uploads/".$r['barang_gambar'])) {
+    if (!empty($r['barang_gambar']) && file_exists("uploads/".$r['barang_gambar'])) {
       unlink("uploads/".$r['barang_gambar']);
     }
   }
 
   $conn->query("DELETE FROM barang WHERE barang_id=$id");
-  header("Location: produk.php");
+  header("Location: produk");
   exit;
 }
 
@@ -51,6 +51,30 @@ $kategori_scraping = $conn->query("SELECT * FROM kategori WHERE kategori_status=
   <script src="assets/vendor/js/helpers.js"></script>
   <script src="assets/js/config.js"></script>
 </head>
+<style>
+  /* Biar teks panjang di kolom nama produk nggak kepotong */
+  table.table td {
+    white-space: normal !important; /* biar bisa turun ke bawah */
+    word-wrap: break-word;          /* biar teks panjang bisa dibungkus */
+    overflow: visible !important;   /* biar teks tampil penuh */
+  }
+
+  /* Lebarin kolom nama produk */
+  th:nth-child(3),
+  td:nth-child(3) {
+    max-width: 300px; /* bisa kamu ubah jadi lebih besar kalau masih kepotong */
+  }
+
+  /* Responsif di HP */
+  @media (max-width: 768px) {
+    th:nth-child(3),
+    td:nth-child(3) {
+      max-width: 180px;
+      font-size: 13px;
+    }
+  }
+</style>
+
 <body>
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
@@ -125,7 +149,7 @@ $kategori_scraping = $conn->query("SELECT * FROM kategori WHERE kategori_status=
                             </a>
                           </li>
                             <li>
-                              <a class="dropdown-item" href="produk.php?hapus=<?= $row['barang_id']; ?>" onclick="return confirm('Yakin hapus produk ini?');">
+                              <a class="dropdown-item" href="produk?hapus=<?= $row['barang_id']; ?>" onclick="return confirm('Yakin hapus produk ini?');">
                                 <i class="bx bx-trash me-1"></i> Delete
                               </a>
                             </li>
@@ -148,7 +172,7 @@ $kategori_scraping = $conn->query("SELECT * FROM kategori WHERE kategori_status=
   <!-- Modal Tambah Produk -->
 <div class="modal fade" id="modalTambah" tabindex="-1">
   <div class="modal-dialog modal-md modal-dialog-scrollable">
-    <form method="POST" action="koneksi/simpan_produk.php" enctype="multipart/form-data">
+    <form method="POST" action="simpan_produk" enctype="multipart/form-data">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Tambah Produk</h5>
@@ -220,7 +244,7 @@ $kategori_scraping = $conn->query("SELECT * FROM kategori WHERE kategori_status=
 <!-- Modal Scraping Data -->
 <div class="modal fade" id="modalScraping" tabindex="-1">
   <div class="modal-dialog modal-md modal-dialog-scrollable">
-    <form method="POST" action="scraping_produk.php"> <!-- Ganti action ke file proses scraping Anda -->
+    <form method="POST" action="scraping_produk"> <!-- Ganti action ke file proses scraping Anda -->
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Scraping Data Produk</h5>
@@ -262,7 +286,7 @@ $result->data_seek(0); // reset pointer query hasil produk biar bisa dipakai ula
 while($row = $result->fetch_assoc()): ?>
 <div class="modal fade" id="modalEdit<?= $row['barang_id']; ?>" tabindex="-1">
   <div class="modal-dialog modal-md modal-dialog-scrollable">
-    <form method="POST" action="edit_produk.php" enctype="multipart/form-data">
+    <form method="POST" action="edit_produk" enctype="multipart/form-data">
       <input type="hidden" name="id" value="<?= $row['barang_id']; ?>">
       <div class="modal-content">
         <div class="modal-header">
@@ -336,7 +360,7 @@ while($row = $result->fetch_assoc()): ?>
         </div>
         <div class="modal-footer">
           <button type="submit" name="update" class="btn btn-primary btn-sm">Update</button>
-          <a href="produk.php" class="btn btn-secondary btn-sm">Batal</a>
+          <a href="produk" class="btn btn-secondary btn-sm">Batal</a>
         </div>
       </div>
     </form>

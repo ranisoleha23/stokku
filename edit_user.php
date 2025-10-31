@@ -3,7 +3,7 @@ include "koneksi/koneksi.php";
 
 // Ambil ID dari URL
 if (!isset($_GET['id'])) {
-    header("Location:user.php");
+    header("Location:user");
     exit;
 }
 $id = $_GET['id'];
@@ -40,7 +40,7 @@ if (isset($_POST['update'])) {
     }
 
     if ($conn->query($sql)) {
-        header("Location: user.php");
+        header("Location: user");
         exit;
     } else {
         echo "Error: " . $conn->error;
@@ -61,9 +61,9 @@ if (isset($_POST['update'])) {
 <body>
   <div class="layout-wrapper layout-content-navbar">
     <div class="layout-container">
-      <?php include "partials/sidebar.php";?> 
+      <?php include "partials/sidebar";?> 
       <div class="layout-page">
-        <?php include "partials/navbar.php";?>
+        <?php include "partials/navbar";?>
         <div class="content-wrapper">
           <div class="container-xxl flex-grow-1 container-p-y">
 
@@ -101,7 +101,7 @@ if (isset($_POST['update'])) {
             </div>
 
           </div>
-          <?php include "partials/footer.php";?>
+          <?php include "partials/footer";?>
         </div>
       </div>
     </div>

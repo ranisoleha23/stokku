@@ -39,7 +39,7 @@ if (isset($_POST['update'])) {
   $stmt->bind_param("sisiiiisi", $kode, $kategori, $nama, $harga_beli, $harga_jual, $stok, $status, $gambar, $id);
 
   if ($stmt->execute()) {
-      header("Location: produk.php?msg=updated");
+      header("Location: produk?msg=updated");
   } else {
       echo "Error: " . $stmt->error;
   }

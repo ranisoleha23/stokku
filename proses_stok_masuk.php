@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validasi input
     if (!$barang_id || !$jumlah || !is_numeric($jumlah) || $jumlah < 1) {
         $_SESSION['error'] = "Data tidak valid.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validasi supplier
     if (!$supplier_id) {
         $_SESSION['error'] = "Supplier harus dipilih.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmtCekSupplier->store_result();
     if ($stmtCekSupplier->num_rows === 0) {
         $_SESSION['error'] = "Supplier tidak ditemukan di database.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
     $stmtCekSupplier->close();
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $result = $stmt->get_result();
     if ($result->num_rows === 0) {
         $_SESSION['error'] = "Barang tidak ditemukan.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
     $barang = $result->fetch_assoc();
@@ -73,15 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt3->close();
 
         $_SESSION['success'] = "Barang masuk berhasil ditambahkan.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     } else {
         $_SESSION['error'] = "Gagal menambahkan barang masuk. Pastikan supplier dan barang valid.";
-        header("Location: inventory.php");
+        header("Location: inventory");
         exit;
     }
 } else {
-    header("Location: inventory.php");
+    header("Location: inventory");
     exit;
 }
 ?>

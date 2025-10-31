@@ -36,7 +36,7 @@
             <div class="card-body">
               <!-- Logo -->
               <div class="app-brand justify-content-center mb-4" style="text-align:center;">
-                <a href="dhasboard.php" class="app-brand-link">
+                <a href="dhasboard" class="app-brand-link">
                   <img src="logostok.png" alt="Logo Stokku" style="height:80px; display:block; margin:0 auto;">
                   <span class="app-brand-text fw-bolder d-block mt-2" style="color:#f36154; font-size:1.5rem;">Stokku</span>
                 </a>
@@ -46,7 +46,7 @@
               <h4 class="mb-2 text-center">Create your Stokku account 👋</h4>
               <p class="mb-4 text-center">Login to manage your stock easily!</p>
 
-              <form id="formRegister" class="mb-3" action="dhasboard.php" method="POST">
+              <form id="formRegister" class="mb-3" action="login" method="POST">
                 <div class="mb-3">
                   <label for="username" class="form-label">Username</label>
                   <input
@@ -95,11 +95,11 @@
                   </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary d-grid w-100">Login</button>
+                <button type="submit" class="btn btn-primary d-grid w-100">Register</button>
               </form>
 
               <p class="text-center">
-                Already have an account? <a href="auth-login-basic.php">Login instead</a>
+                Already have an account? <a href="login">Login instead</a>
               </p>
             </div>
           </div>

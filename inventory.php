@@ -190,7 +190,7 @@ else echo '<span class="status-badge status-habis">Habis</span>'; ?>
 <!-- Modal Barang Masuk -->
 <div class="modal fade" id="barangMasukModal" tabindex="-1">
 <div class="modal-dialog">
-<form method="POST" action="proses_stok_masuk.php" id="formBarangMasuk">
+<form method="POST" action="proses_stok_masuk."id="formBarangMasuk">
 <div class="modal-content">
 <div class="modal-header"><h5>Barang Masuk</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
 <div class="modal-body">
@@ -223,7 +223,7 @@ else echo '<span class="status-badge status-habis">Habis</span>'; ?>
 <!-- Modal Stock Opname -->
 <div class="modal fade" id="stockOpnameModal" tabindex="-1">
 <div class="modal-dialog">
-<form method="POST" action="proses_stock_opname.php">
+<form method="POST" action="proses_stock_opname">
 <div class="modal-content">
 <div class="modal-header"><h5>Stock Opname</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
 <div class="modal-body">
